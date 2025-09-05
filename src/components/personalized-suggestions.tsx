@@ -16,7 +16,7 @@ const gameLinks: Record<string, string> = {
   'Focus Tap': '/games/focus-tap',
   'Word Weave': '/games/word-weave',
   'Color Match': '/games/color-match',
-  Sudoku: '/games/sudoku',
+  'Sudoku': '/games/sudoku',
   'Chess Puzzles': '/games/chess-puzzles',
   'Rhythm Master': '/games/rhythm-master',
 };
