@@ -15,7 +15,7 @@ const SuggestGamesInputSchema = z.object({
   gamePerformanceData: z
     .record(z.number())
     .describe(
-      'A record of the user\u2019s performance in each game, with game names as keys and performance scores as values (0-100).'
+      'A record of the user’s performance in each game, with game names as keys and performance scores as values (0-100).'
     ),
   numberOfSuggestions: z
     .number()
@@ -46,7 +46,7 @@ const prompt = ai.definePrompt({
   prompt: `You are an AI-powered game suggestion engine designed to help users improve their cognitive skills. Based on the user's performance data in different games, you will suggest games that target their weak areas.
 
 Here is the user's game performance data:
-{{#each (each gamePerformanceData)}}  {{@key}}: {{this}}\n{{/each}}
+{{#each gamePerformanceData}}  {{@key}}: {{this}}\n{{/each}}
 
 Please suggest {{numberOfSuggestions}} games that the user should play to improve their skills. Only include the names of the games in the suggestions array. Do not explain your reasoning.
 `,
