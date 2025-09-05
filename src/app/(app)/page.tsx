@@ -1,10 +1,11 @@
 import Link from 'next/link';
-import { Flame, Star, BrainCircuit, Calculator, ArrowRight, Workflow, Blocks, MousePointerClick, SpellCheck, Palette, LayoutGrid, Puzzle, Music } from 'lucide-react';
+import { Flame, Star, BrainCircuit, Calculator, ArrowRight, Workflow, Blocks, MousePointerClick, SpellCheck, Palette, LayoutGrid, Puzzle, Music, MoreHorizontal } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import PersonalizedSuggestions from '@/components/personalized-suggestions';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
 const games = [
   {
@@ -79,12 +80,21 @@ const games = [
   },
 ];
 
+const groupedGames = games.reduce((acc, game) => {
+  if (!acc[game.category]) {
+    acc[game.category] = [];
+  }
+  acc[game.category].push(game);
+  return acc;
+}, {} as Record<string, typeof games>);
+
+
 export default function DashboardPage() {
   const dailyStreak = 5;
   const brainScore = 85;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -119,38 +129,56 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
       </div>
-
+      
+      <PersonalizedSuggestions />
+      
       <div>
         <h2 className="text-2xl font-bold tracking-tight mb-4">Train Your Brain</h2>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {games.map((game) => (
-            <Card key={game.name} className="hover:shadow-lg transition-shadow bg-card">
-              <CardHeader className="flex flex-row items-start gap-4 space-y-0">
-                <div className="flex-shrink-0">
-                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                    <game.icon className="w-6 h-6 text-primary" />
-                  </div>
-                </div>
-                <div className="flex-1">
-                  <CardTitle>{game.name}</CardTitle>
-                  <CardDescription>{game.description}</CardDescription>
-                </div>
-              </CardHeader>
-              <CardFooter className="flex justify-between items-center">
-                <Badge variant="secondary">{game.category}</Badge>
-                <Button asChild size="sm" variant="ghost">
-                  <Link href={game.href}>
-                    Play Now <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </CardFooter>
-            </Card>
+        <div className="space-y-6">
+          {Object.entries(groupedGames).map(([category, gamesInCategory]) => (
+            <div key={category}>
+              <h3 className="text-xl font-semibold mb-4">{category}</h3>
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {gamesInCategory.map((game) => (
+                  <Card key={game.name} className="flex flex-col bg-card overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <CardHeader className="flex-grow">
+                      <div className="flex justify-between items-start">
+                        <div className="flex items-start gap-4">
+                          <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                            <game.icon className="w-6 h-6 text-primary" />
+                          </div>
+                          <div>
+                            <CardTitle>{game.name}</CardTitle>
+                            <CardDescription>{game.description}</CardDescription>
+                          </div>
+                        </div>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0">
+                              <MoreHorizontal className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end">
+                            <DropdownMenuItem>View Details</DropdownMenuItem>
+                            <DropdownMenuItem>Add to Favorites</DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </div>
+                    </CardHeader>
+                    <CardFooter>
+                      <Button asChild className="w-full">
+                        <Link href={game.href}>
+                          Play Now <ArrowRight className="ml-2 h-4 w-4" />
+                        </Link>
+                      </Button>
+                    </CardFooter>
+                  </Card>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </div>
-      
-      <PersonalizedSuggestions />
-
     </div>
   );
 }
