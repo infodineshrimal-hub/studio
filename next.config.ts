@@ -24,13 +24,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  experimental: {
-    // This is to allow the Next.js dev server to accept requests from the
-    // Firebase Studio development environment.
-    allowedDevOrigins: [
-      'https://6000-firebase-studio-1757056562626.cluster-va5f6x3wzzh4stde63ddr3qgge.cloudworkstations.dev',
-    ],
-  },
 };
 
 export default nextConfig;
