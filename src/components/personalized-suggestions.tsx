@@ -35,6 +35,7 @@ export default function PersonalizedSuggestions() {
           "Quick Math": 52,
           "Logic Blocks": 85,
           "Focus Tap": 70,
+          "Word Weave": 60,
         },
         numberOfSuggestions: 3,
       };
