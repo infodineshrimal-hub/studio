@@ -11,6 +11,14 @@ import Link from 'next/link';
 const gameLinks: Record<string, string> = {
   'Memory Grid': '/games/memory-grid',
   'Quick Math': '/games/quick-math',
+  'Pattern Flow': '/games/pattern-flow',
+  'Logic Blocks': '/games/logic-blocks',
+  'Focus Tap': '/games/focus-tap',
+  'Word Weave': '/games/word-weave',
+  'Color Match': '/games/color-match',
+  Sudoku: '/games/sudoku',
+  'Chess Puzzles': '/games/chess-puzzles',
+  'Rhythm Master': '/games/rhythm-master',
 };
 
 export default function PersonalizedSuggestions() {

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Flame, Star, BrainCircuit, Calculator, ArrowRight } from 'lucide-react';
+import { Flame, Star, BrainCircuit, Calculator, ArrowRight, Workflow, Blocks, MousePointerClick, SpellCheck, Palette, LayoutGrid, Puzzle, Music } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from "@/components/ui/badge";
@@ -20,6 +20,62 @@ const games = [
     icon: Calculator,
     href: '/games/quick-math',
     category: 'Problem-Solving',
+  },
+  {
+    name: 'Pattern Flow',
+    description: 'Recreate a sequence of lights.',
+    icon: Workflow,
+    href: '/games/pattern-flow',
+    category: 'Memory',
+  },
+  {
+    name: 'Logic Blocks',
+    description: 'Fit blocks into a grid.',
+    icon: Blocks,
+    href: '/games/logic-blocks',
+    category: 'Spatial Reasoning',
+  },
+  {
+    name: 'Focus Tap',
+    description: 'Tap on a specific shape.',
+    icon: MousePointerClick,
+    href: '/games/focus-tap',
+    category: 'Attention',
+  },
+  {
+    name: 'Word Weave',
+    description: 'Create words from letters.',
+    icon: SpellCheck,
+    href: '/games/word-weave',
+    category: 'Verbal',
+  },
+  {
+    name: 'Color Match',
+    description: 'Match colors against the clock.',
+    icon: Palette,
+    href: '/games/color-match',
+    category: 'Attention',
+  },
+  {
+    name: 'Sudoku',
+    description: 'Classic number puzzle.',
+    icon: LayoutGrid,
+    href: '/games/sudoku',
+    category: 'Logic',
+  },
+  {
+    name: 'Chess Puzzles',
+    description: 'Solve chess puzzles.',
+    icon: Puzzle,
+    href: '/games/chess-puzzles',
+    category: 'Strategy',
+  },
+  {
+    name: 'Rhythm Master',
+    description: 'Follow the beat.',
+    icon: Music,
+    href: '/games/rhythm-master',
+    category: 'Attention',
   },
 ];
 
