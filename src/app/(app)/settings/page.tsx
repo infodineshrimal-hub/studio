@@ -1,5 +1,6 @@
 'use client';
 
+import { useTheme } from "next-themes";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
@@ -7,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { toast } from '@/hooks/use-toast';
 
 export default function SettingsPage() {
+  const { theme, setTheme } = useTheme();
 
   const handleSaveChanges = () => {
     toast({
@@ -39,13 +41,17 @@ export default function SettingsPage() {
       </Card>
        <Card>
         <CardHeader>
-            <CardTitle>Theme</CardTitle>
-            <CardDescription>Choose your preferred theme.</CardDescription>
+            <CardTitle>Appearance</CardTitle>
+            <CardDescription>Customize the look and feel of the app.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
             <div className="flex items-center justify-between">
                 <Label htmlFor="dark-mode">Dark Mode</Label>
-                <Switch id="dark-mode" defaultChecked />
+                <Switch 
+                  id="dark-mode" 
+                  checked={theme === 'dark'}
+                  onCheckedChange={(checked) => setTheme(checked ? 'dark' : 'light')}
+                />
             </div>
         </CardContent>
       </Card>
