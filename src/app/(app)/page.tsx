@@ -96,7 +96,7 @@ export default function DashboardPage() {
   return (
     <div className="space-y-8">
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <Card>
+        <Card className="animate-in fade-in-0 slide-in-from-bottom-4 duration-500">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Daily Streak</CardTitle>
             <Flame className="h-4 w-4 text-accent" />
@@ -106,7 +106,7 @@ export default function DashboardPage() {
             <p className="text-xs text-muted-foreground">Keep it up to unlock rewards!</p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="animate-in fade-in-0 slide-in-from-bottom-4 duration-500 delay-100">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Brain Score</CardTitle>
             <Star className="h-4 w-4 text-yellow-400" />
@@ -116,7 +116,7 @@ export default function DashboardPage() {
             <p className="text-xs text-muted-foreground">+2% from yesterday</p>
           </CardContent>
         </Card>
-        <Card className="col-span-1 lg:col-span-2">
+        <Card className="col-span-1 lg:col-span-2 animate-in fade-in-0 slide-in-from-bottom-4 duration-500 delay-200">
           <CardHeader>
             <CardTitle>Today's Goal</CardTitle>
             <CardDescription>Complete 3 sessions to maintain your streak.</CardDescription>
@@ -124,15 +124,17 @@ export default function DashboardPage() {
           <CardContent>
             <div className="flex items-center gap-4">
               <span className="text-sm font-medium">1 / 3 sessions</span>
-              <Progress value={33} className="flex-1" />
+              <Progress value={33} className="flex-1 animate-pulse-slow" />
             </div>
           </CardContent>
         </Card>
       </div>
       
-      <PersonalizedSuggestions />
+      <div className="animate-in fade-in-0 slide-in-from-bottom-4 duration-500 delay-300">
+        <PersonalizedSuggestions />
+      </div>
       
-      <div>
+      <div className="animate-in fade-in-0 slide-in-from-bottom-4 duration-500 delay-400">
         <h2 className="text-2xl font-bold tracking-tight mb-4">Train Your Brain</h2>
         <div className="space-y-6">
           {Object.entries(groupedGames).map(([category, gamesInCategory]) => (
