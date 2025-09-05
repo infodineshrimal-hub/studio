@@ -86,7 +86,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
             <DropdownMenuTrigger asChild>
               <Button variant="secondary" size="icon" className="rounded-full">
                 <Avatar>
-                  <AvatarImage src="https://i.pravatar.cc/50" alt="User Avatar" data-ai-hint="person face" />
+                  <AvatarImage src="https://picsum.photos/50/50" alt="User Avatar" data-ai-hint="person face" />
                   <AvatarFallback>U</AvatarFallback>
                 </Avatar>
                 <span className="sr-only">Toggle user menu</span>

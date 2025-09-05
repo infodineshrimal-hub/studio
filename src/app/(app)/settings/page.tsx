@@ -1,9 +1,20 @@
+'use client';
+
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
+import { toast } from '@/hooks/use-toast';
 
 export default function SettingsPage() {
+
+  const handleSaveChanges = () => {
+    toast({
+        title: "Settings Saved",
+        description: "Your notification and theme preferences have been updated.",
+    });
+  };
+
   return (
     <div className="space-y-6">
       <header>
@@ -38,7 +49,7 @@ export default function SettingsPage() {
             </div>
         </CardContent>
       </Card>
-      <Button>Save Changes</Button>
+      <Button onClick={handleSaveChanges}>Save Changes</Button>
     </div>
   );
 }
